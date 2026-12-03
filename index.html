@@ -68,7 +68,7 @@
 
   footer { margin-top:34px; font-size:11px; color:#666; letter-spacing:1px; }
   @keyframes in { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:none; } }
-  a.btn:nth-child(1){animation-delay:.2s} a.btn:nth-child(2){animation-delay:.28s} a.btn:nth-child(3){animation-delay:.36s} a.btn:nth-child(4){animation-delay:.44s}
+  a.btn:nth-child(1){animation-delay:.2s} a.btn:nth-child(2){animation-delay:.28s} a.btn:nth-child(3){animation-delay:.36s} a.btn:nth-child(4){animation-delay:.44s} a.btn:nth-child(5){animation-delay:.52s}
 </style>
 </head>
 <body>
@@ -103,7 +103,9 @@
 <script>
   // Edit links here. Empty url = button hidden.
   var LINKS = [
-    { id:"yt", name:"YouTube",   url:"https://www.youtube.com/@masigym",           main:true,
+    { id:"pg", name:"BEAST 8 Program", url:"program.html", main:true,
+      icon:"M6.5 6.5h2v11h-2zM15.5 6.5h2v11h-2zM3 9h2v6H3zM19 9h2v6h-2zM8.5 11h7v2h-7z" },
+    { id:"yt", name:"YouTube",   url:"https://www.youtube.com/@masigym",
       icon:"M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z" },
     { id:"tt", name:"TikTok",    url:"https://www.tiktok.com/@masibeast",
       icon:"M16.6 2h-3.2v13.3a2.9 2.9 0 1 1-2-2.8V9.2a6.1 6.1 0 1 0 5.2 6V8.6a7.3 7.3 0 0 0 4.2 1.3V6.7a4.2 4.2 0 0 1-4.2-4.7z" },
@@ -115,11 +117,11 @@
 
   var T = {
     en: { dir:"ltr", bio:"Real progress. No excuses. 💪🔥<br>Join the Beast Family", goal:"🎯 ROAD TO 10K", gal:"GYM LIFE",
-          yt:"Workouts, vlogs & motivation", tt:"Daily gym clips", ig:"Follow the journey", fb:"Training tips & updates" },
+          pg:"8-week muscle plan · PDF · €12.99", yt:"Workouts, vlogs & motivation", tt:"Daily gym clips", ig:"Follow the journey", fb:"Training tips & updates" },
     de: { dir:"ltr", bio:"Echter Fortschritt. Keine Ausreden. 💪🔥<br>Werde Teil der Beast Family", goal:"🎯 WEG ZU 10K", gal:"GYM LIFE",
-          yt:"Workouts, Vlogs & Motivation", tt:"Tägliche Gym-Clips", ig:"Begleite die Reise", fb:"Trainingstipps & Updates" },
+          pg:"8-Wochen-Muskelplan · PDF · €12,99", yt:"Workouts, Vlogs & Motivation", tt:"Tägliche Gym-Clips", ig:"Begleite die Reise", fb:"Trainingstipps & Updates" },
     fa: { dir:"rtl", bio:"پیشرفت واقعی. بدون بهانه. 💪🔥<br>به خانواده‌ی Beast بپیوند", goal:"🎯 مسیر ۱۰ هزار", gal:"زندگی در باشگاه",
-          yt:"تمرین، ولاگ و انگیزه", tt:"کلیپ‌های روزانه‌ی باشگاه", ig:"مسیر پیشرفت را دنبال کن", fb:"نکته‌های تمرین و خبرها" }
+          pg:"برنامه‌ی ۸ هفته‌ای عضله‌سازی · PDF · €12.99", yt:"تمرین، ولاگ و انگیزه", tt:"کلیپ‌های روزانه‌ی باشگاه", ig:"مسیر پیشرفت را دنبال کن", fb:"نکته‌های تمرین و خبرها" }
   };
 
   function render(l) {
@@ -135,7 +137,7 @@
       if (!x.url) return;
       var a = document.createElement("a");
       a.className = "btn" + (x.main ? " main" : "");
-      a.href = x.url; a.target = "_blank"; a.rel = "noopener";
+      a.href = x.url; if (x.url.indexOf("http")===0) { a.target = "_blank"; a.rel = "noopener"; }
       a.innerHTML =
         '<span class="ic"><svg viewBox="0 0 24 24"><path d="' + x.icon + '"/></svg></span>' +
         '<span class="tx"><div class="nm">' + x.name + '</div><div class="ds">' + t[x.id] + '</div></span>' +
