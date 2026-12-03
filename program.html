@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MasiBeast – Beast Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Vazirmatn:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#f5c542; --orange:#ff7a1a; --red:#e03131; --bg:#0a0a0c; --card:rgba(255,255,255,.05); }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:#fff; font-family:"Montserrat",-apple-system,Segoe UI,Arial,sans-serif; overflow-x:hidden; line-height:1.5; }
+  body[dir="rtl"] { font-family:"Vazirmatn","Montserrat",Tahoma,sans-serif; }
+  .glow { position:fixed; inset:0; z-index:-1;
+    background: radial-gradient(700px 500px at 50% -100px, rgba(255,122,26,.38), transparent 70%),
+                radial-gradient(500px 400px at 100% 45%, rgba(224,49,49,.16), transparent 70%); }
+  .wrap { max-width:460px; margin:0 auto; padding:0 20px 56px; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+  .brand { font-weight:900; letter-spacing:1px; font-size:18px; }
+  .brand span { color:var(--gold); }
+  .lang { display:flex; gap:6px; }
+  .lang button { background:var(--card); border:1px solid rgba(255,255,255,.12); color:#aaa; padding:6px 12px; border-radius:999px;
+    font:700 12px inherit; font-family:inherit; cursor:pointer; }
+  .lang button.on { background:linear-gradient(90deg,var(--gold),var(--orange)); color:#111; border-color:transparent; }
+
+  .hero { text-align:center; padding:22px 0 10px; }
+  .kicker { font-size:11px; letter-spacing:3px; color:var(--gold); font-weight:800; }
+  h1 { font-size:40px; line-height:1.05; font-weight:900; margin:12px 0 14px; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--gold),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:#d9d9d9; font-size:15px; }
+  .photo { margin:24px auto 0; width:100%; aspect-ratio:4/5; max-height:440px; border-radius:22px; overflow:hidden; border:1px solid rgba(245,197,66,.35);
+    box-shadow:0 18px 50px rgba(255,122,26,.25); position:relative; }
+  .photo img { width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block; }
+  .photo::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(10,10,12,.85)); }
+
+  .cta { display:block; text-align:center; text-decoration:none; margin-top:22px; padding:17px 20px; border-radius:16px; color:#111; font-weight:900; letter-spacing:1.5px; font-size:15px;
+    background:linear-gradient(90deg,var(--gold),var(--orange)); box-shadow:0 10px 30px rgba(255,122,26,.35); transition:transform .15s; }
+  .cta:active { transform:scale(.98); }
+  .note { text-align:center; font-size:12px; color:#9a9a9a; margin-top:10px; }
+
+  h2 { font-size:12px; letter-spacing:2.5px; color:#bbb; font-weight:800; margin:40px 0 14px; text-align:center; }
+  .list { display:grid; gap:10px; }
+  .item { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:14px 16px; }
+  .ic { flex:0 0 38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px;
+    background:linear-gradient(135deg,var(--gold),var(--orange)); }
+  .item b { display:block; font-size:15px; }
+  .item span { font-size:13px; color:#aaa; }
+
+  .cards { display:grid; gap:14px; }
+  .price { background:var(--card); border:1px solid rgba(245,197,66,.4); border-radius:20px; padding:22px 20px; text-align:center; position:relative; }
+  .price.alt { border-color:rgba(255,255,255,.12); }
+  .tag { position:absolute; top:-11px; inset-inline-start:50%; transform:translateX(-50%); background:linear-gradient(90deg,var(--gold),var(--orange)); color:#111;
+    font-size:10px; font-weight:900; letter-spacing:1.5px; padding:4px 12px; border-radius:999px; white-space:nowrap; }
+  body[dir="rtl"] .tag { transform:translateX(50%); }
+  .price h3 { font-size:17px; font-weight:800; margin-bottom:4px; }
+  .price .sub { font-size:13px; color:#aaa; margin-bottom:12px; }
+  .amount { font-size:40px; font-weight:900; color:var(--gold); }
+  .price .cta { margin-top:16px; }
+  .price.alt .cta { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3); box-shadow:none; }
+
+  .gal { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; scrollbar-width:none; }
+  .gal::-webkit-scrollbar { display:none; }
+  .gal img { flex:0 0 58%; max-width:240px; aspect-ratio:3/4; object-fit:cover; border-radius:18px; scroll-snap-align:center; border:1px solid rgba(255,255,255,.1); }
+
+  .links { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:34px; }
+  .links a { color:#ddd; text-decoration:none; font-size:13px; font-weight:700; padding:8px 14px; border:1px solid rgba(255,255,255,.15); border-radius:999px; }
+  footer { margin-top:28px; text-align:center; font-size:11px; color:#666; }
+  .rise { animation:in .7s both; }
+  @keyframes in { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">MASI<span>BEAST</span></div>
+    <div class="lang" id="lang"><button data-l="en" class="on">EN</button><button data-l="fa">فارسی</button></div>
+  </div>
+
+  <section class="hero rise">
+    <div class="kicker" data-k="kicker"></div>
+    <h1 data-k="title"></h1>
+    <p class="lead" data-k="lead"></p>
+    <div class="photo"><img src="g3.jpg" alt="MasiBeast"></div>
+    <a class="cta buy" data-k="cta"></a>
+    <div class="note" data-k="note"></div>
+  </section>
+
+  <h2 data-k="inT"></h2>
+  <div class="list" id="inList"></div>
+
+  <h2 data-k="priceT"></h2>
+  <div class="cards">
+    <div class="price">
+      <div class="tag" data-k="best"></div>
+      <h3 data-k="p1n"></h3>
+      <div class="sub" data-k="p1s"></div>
+      <div class="amount" id="amt"></div>
+      <a class="cta buy" data-k="cta"></a>
+    </div>
+    <div class="price alt">
+      <h3 data-k="p2n"></h3>
+      <div class="sub" data-k="p2s"></div>
+      <a class="cta" id="dm" data-k="p2c"></a>
+    </div>
+  </div>
+
+  <h2 data-k="galT"></h2>
+  <div class="gal">
+    <img src="avatar.jpg" alt="" loading="lazy"><img src="g1.jpg" alt="" loading="lazy"><img src="g2.jpg" alt="" loading="lazy">
+  </div>
+
+  <div class="links">
+    <a href="https://www.instagram.com/masibeast1" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@masibeast" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.youtube.com/@masigym" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://1masibeast.github.io" target="_blank" rel="noopener">All Links</a>
+  </div>
+  <footer data-k="disc"></footer>
+</div>
+
+<script>
+  /* ===== EDIT HERE ===== */
+  var CONFIG = {
+    price: "€12.99",                        // your price
+    buyUrl: "https://masihjohn.gumroad.com/l/pkbyun",                            // paste your Stripe / Gumroad / Payhip link here
+    dmUrl: "https://ig.me/m/masibeast1"    // Instagram DM (used until buyUrl is set)
+  };
+  /* ===================== */
+
+  var T = {
+    en: { dir:"ltr",
+      kicker:"BEAST 8 · 8-WEEK PROGRAM", title:"Train like a <em>beast.</em><br>Step by step.",
+      lead:"A complete 8-week muscle &amp; strength plan: 24 pages with every workout, nutrition guide and tracking sheets. No guessing, just real progress.",
+      cta:"GET THE PROGRAM", ctaDm:"ORDER VIA INSTAGRAM", note:"Instant PDF · read it on your phone",
+      inT:"WHAT YOU GET",
+      inc:[["📅","8-week roadmap","4 days a week with a deload built in"],
+           ["🏋️","4 full workouts","Upper A/B + Lower A/B with sets, reps and rest"],
+           ["🔥","Warm-up, form cues & recovery","Train hard, stay injury-free"],
+           ["🍗","Nutrition calculator","Calories, protein and a sample day"],
+           ["📝","Printable tracking sheets","Log every lift and your body progress"]],
+      priceT:"CHOOSE YOUR PLAN", best:"MOST POPULAR",
+      p1n:"BEAST 8 (PDF)", p1s:"24 pages · instant download",
+      p2n:"Personal plan", p2s:"A plan made for your goal. Send me a message.", p2c:"MESSAGE ME",
+      galT:"THE GYM LIFE",
+      disc:"General fitness information, not medical advice. Check with a doctor if you have health concerns." },
+    fa: { dir:"rtl",
+      kicker:"برنامه‌ی بیست", title:"مثل یک <em>بیست</em> تمرین کن.<br>قدم به قدم.",
+      lead:"یک برنامه‌ی تمرین واضح به‌صورت PDF. بدون سردرگمی در باشگاه، فقط پیشرفت واقعی و بدون بهانه.",
+      cta:"دریافت برنامه", ctaDm:"سفارش از طریق اینستاگرام", note:"PDF فوری · روی گوشی بخوان",
+      inT:"چه چیزی می‌گیری",
+      inc:[["📅","برنامه‌ی هفتگی تمرین","روز به روز: چه چیزی و کِی تمرین کنی"],
+           ["🏋️","حرکات با ست و تکرار","عددهای مشخص تا همیشه بدانی چه کنی"],
+           ["🔥","گرم‌کردن و ریکاوری","سخت تمرین کن، سالم بمان، از آسیب دوری کن"],
+           ["🍗","اصول تغذیه","نکته‌های ساده برای کمک به پیشرفت"],
+           ["📲","PDF فوری","بلافاصله بعد از خرید دانلود کن"]],
+      priceT:"پلن خودت را انتخاب کن", best:"محبوب‌ترین",
+      p1n:"برنامه‌ی Beast (PDF)", p1s:"برنامه‌ی کامل تمرین · دانلود فوری",
+      p2n:"برنامه‌ی شخصی", p2s:"برنامه‌ای مخصوص هدف تو. به من پیام بده.", p2c:"پیام بده",
+      galT:"زندگی در باشگاه",
+      disc:"اطلاعات عمومی تناسب اندام است، نه توصیه‌ی پزشکی. اگر مشکل سلامتی داری با پزشک مشورت کن." }
+  };
+  T.fa.kicker = "برنامه‌ی BEAST";
+  T.fa.title = "مثل یک <em>BEAST</em> تمرین کن.<br>قدم به قدم.";
+  T.fa.p1n = "BEAST 8 (PDF)";
+  T.fa.lead="برنامه‌ی کامل ۸ هفته‌ای ساخت عضله و قدرت: ۲۴ صفحه با تمام تمرین‌ها، راهنمای تغذیه و جدول ثبت پیشرفت.";
+  T.fa.p1s="۲۴ صفحه · دانلود فوری";
+
+  function render(l) {
+    var t = T[l];
+    document.documentElement.lang = l; document.body.dir = t.dir;
+    document.querySelectorAll("[data-k]").forEach(function (el) {
+      var k = el.dataset.k; if (k === "cta") return;
+      if (t[k] !== undefined) el.innerHTML = t[k];
+    });
+    var buyLabel = CONFIG.buyUrl ? t.cta : t.ctaDm;
+    document.querySelectorAll("a.buy").forEach(function (a) {
+      a.textContent = buyLabel; a.href = CONFIG.buyUrl || CONFIG.dmUrl; a.target = "_blank"; a.rel = "noopener";
+    });
+    var dm = document.getElementById("dm"); dm.href = CONFIG.dmUrl; dm.target = "_blank"; dm.rel = "noopener";
+    document.getElementById("amt").textContent = CONFIG.price;
+    var box = document.getElementById("inList"); box.innerHTML = "";
+    t.inc.forEach(function (x) {
+      var d = document.createElement("div"); d.className = "item";
+      d.innerHTML = '<div class="ic">' + x[0] + '</div><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div>';
+      box.appendChild(d);
+    });
+    document.querySelectorAll("#lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === l); });
+  }
+  document.getElementById("lang").addEventListener("click", function (e) { var l = e.target.dataset && e.target.dataset.l; if (l) render(l); });
+  render("en");
+</script>
+</body>
+</html>
